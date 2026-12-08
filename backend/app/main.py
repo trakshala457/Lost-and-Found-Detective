@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+import os
+
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./lostfound.db")
+QDRANT_URL = os.getenv("QDRANT_URL", ":memory:")
+QDRANT_API_KEY = os.getenv("QDRANT_API_KEY") or None
+SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-change-in-prod")
+
 import io
 import math
 import struct
