@@ -1,0 +1,30 @@
+{
+  "safety-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File hooks/pre_tool_use.ps1",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "ruff-autofix": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File hooks/post_tool_use.ps1",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

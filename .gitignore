@@ -1,0 +1,22 @@
+﻿# Python & Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+
+# Secrets & Environment Variables
+.env
+*.env
+
+# Local Uploads, Unredacted Staff Vault & DB Data
+uploads/
+vault/
+storage/
+*.db
+*.sqlite3
