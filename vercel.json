@@ -1,22 +1,17 @@
 ﻿{
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
+    "app": {
+      "root": ".",
+      "runtime": "python"
+    },
     "backend": {
       "root": "backend",
-      "framework": "fastapi",
-      "entrypoint": "app/main.py"
+      "framework": "fastapi"
     },
     "frontend": {
       "root": "frontend",
-      "framework": "vite",
-      "bindings": [
-        {
-          "type": "service",
-          "service": "backend",
-          "format": "url",
-          "env": "BACKEND_URL"
-        }
-      ]
+      "framework": "vite"
     }
   },
   "rewrites": [
@@ -29,7 +24,7 @@
     {
       "source": "/(.*)",
       "destination": {
-        "service": "frontend"
+        "service": "app"
       }
     }
   ]
